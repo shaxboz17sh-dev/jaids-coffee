@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html{scroll-behavior:smooth}body{margin:0;overflow-x:hidden;background:#10234a;color:#10234a;font-family:Manrope,sans-serif}.slab{font-family:'Alfa Slab One',serif}.big{font-size:min(29vw,60vh);line-height:1;white-space:nowrap}.depth{transition:transform .4s ease-out;transform:translate(calc(var(--x,0)*-28px),calc(var(--y,0)*-18px));text-shadow:1px 1px 0 #0003,3px 3px 0 #0003,5px 5px 0 #0002,14px 18px 30px #0005,-1px 0 #ff3b3b33,1px 0 #00d5ff33}.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 55% 45%,transparent 45%,#0007 100%)}
+.rv{opacity:0;transform:perspective(900px) translateY(70px) rotateX(18deg);transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1),background-color .3s,color .3s}.rv.in{opacity:1;transform:none}
+.navl{position:relative;padding:6px 10px;border-radius:99px;transition:.25s}.navl:after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:3px;background:#1b3f8b;transform:scaleX(0);transition:.3s}
+.navl:hover,.navl:active,.navl:focus-visible{color:#fff;background:#1b3f8b;transform:translateY(-2px)}.navl:hover:after{transform:scaleX(1)}
+.btnx{transition:.25s}.btnx:hover{transform:translateY(-3px);box-shadow:0 10px 20px -10px #10234a}.btnx:active{transform:scale(.92);background:#1b3f8b;color:#fff}
+.buy{transition:background .3s;animation:bump .5s}.buy:hover,.buy:active{background:#e08a1e;animation:wiggle .6s infinite}
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg) scale(1.08)}45%{transform:rotate(6deg) scale(1.08)}70%{transform:rotate(-3deg)}}
+@keyframes bump{40%{transform:scale(1.25)}}@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.8)}}.pop{animation:pop .5s}
+.card{box-shadow:0 22px 40px -24px #10234a80;transition:transform .25s,box-shadow .25s}.card:hover,.card:active{box-shadow:0 30px 50px -20px #1b3f8baa}
+.stage{background:radial-gradient(circle at 50% 35%,#fff 45%,#dbe4f7)}
+.drift{animation:drift 9s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(-8vw)}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.drift,.buy,.buy:hover,.pop{animation:none}}
