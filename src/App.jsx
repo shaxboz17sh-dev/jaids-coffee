@@ -194,9 +194,38 @@ function App() {
         <span className="block w-full p-4"><b className="block text-lg leading-tight">{nm(p)}</b><span className="mt-3 flex items-center justify-between gap-2"><span className="font-extrabold text-[#1b3f8b]">{money(p[4][0][1], t)}</span><span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#10234a] text-2xl text-white transition group-hover:rotate-90 group-hover:bg-[#1b3f8b]">+</span></span></span></button></div>)}</div></div></section>
     <section id="loc" className="w-full scroll-mt-16 bg-[#1b3f8b] py-24 text-white"><div className={wrap}><h2 className="rv slab mb-10 text-4xl md:text-6xl">{t.loc}</h2><div className="grid gap-5 md:grid-cols-2">{AD.map(a => <a key={a[0]} target="_blank" rel="noreferrer" href={'https://yandex.uz/maps/?text=' + encodeURIComponent('Ташкент, ' + a[0])} className="rv group flex gap-4 rounded-3xl bg-white/10 p-6 ring-1 ring-white/20 transition hover:-translate-y-1 hover:bg-white hover:text-[#10234a]">
       <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#f3ead9] text-2xl text-[#1b3f8b]"><Icon n="fa-solid fa-location-dot" /></span><span><b className="block text-xl">{a[1 - k]}</b><span className="block opacity-80">{k ? a[2] : a[3]}</span><span className="mt-3 inline-flex items-center gap-2 font-bold"><Icon n="fa-solid fa-map" />{t.map}</span></span></a>)}</div></div></section>
-    <footer id="con" className="w-full scroll-mt-16 overflow-hidden bg-[#10234a] pt-20 text-white"><div className={wrap}><h2 className="rv slab mb-8 text-4xl md:text-6xl">{t.con}</h2><div className="grid gap-5 md:grid-cols-2">
-      {[['fa-solid fa-phone', t.phone, PHONE, 'tel:' + PHONE.replace(/ /g, '')], ['fa-brands fa-instagram', 'Instagram', '@jaidscoffee.uz', IG]].map(([ic, a, b, h]) => <a key={a} href={h} target={h == IG ? '_blank' : undefined} rel="noreferrer" className="rv flex items-center gap-4 rounded-3xl bg-white/10 p-6 ring-1 ring-white/15 transition hover:bg-white/20"><span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#f3ead9] text-2xl text-[#1b3f8b]"><Icon n={ic} /></span><span><span className="block opacity-70">{a}</span><b className="text-xl md:text-2xl">{b}</b></span></a>)}</div>
-      <svg viewBox="0 0 1000 260" className="rv mt-14 block w-full pb-6" aria-hidden="true"><text x="10" y="235" textLength="980" lengthAdjust="spacingAndGlyphs" className="slab" fontSize="290" fill="#ffffff2e">JAID’S</text></svg></div></footer>
+    <footer id="con" className="w-full scroll-mt-16 overflow-hidden bg-[#10234a] pt-20 text-white">
+      <div className={wrap}>
+        <h2 className="rv slab mb-8 text-4xl md:text-6xl">{t.con}</h2>
+        <div className="grid gap-5 md:grid-cols-2">
+          {[
+            ['fa-solid fa-phone', t.phone || 'Telefon', '+998 97 707 07 70', 'tel:+998977070770'],
+            ['fa-brands fa-instagram', 'Instagram', '@jaidscoffee.uz', IG],
+          ].map(([ic, a, b, h]) => (
+            <a
+              key={a}
+              href={h}
+              target={h == IG ? '_blank' : undefined}
+              rel="noreferrer"
+              className="rv flex items-center gap-4 rounded-3xl bg-white/10 p-6 ring-1 ring-white/15 transition hover:bg-white/20"
+            >
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#f3ead9] text-2xl text-[#1b3f8b]">
+                <Icon n={ic} />
+              </span>
+              <span>
+                <span className="block opacity-70">{a}</span>
+                <b className="text-xl md:text-2xl">{b}</b>
+              </span>
+            </a>
+          ))}
+        </div>
+        <svg viewBox="0 0 1000 260" className="rv mt-14 block w-full pb-6" aria-hidden="true">
+          <text x="10" y="235" textLength="980" lengthAdjust="spacingAndGlyphs" className="slab" fontSize="290" fill="#ffffff2e">
+            JAID’S
+          </text>
+        </svg>
+      </div>
+    </footer>
     {sel && <div className="fixed inset-0 z-40 flex items-end md:items-center justify-center bg-black/60" onClick={() => setSel(null)}><div onClick={e => e.stopPropagation()} className="max-h-[92vh] w-full md:w-[60vw] overflow-auto rounded-t-3xl md:rounded-3xl bg-[#f3ead9] p-5"><button className="float-right text-2xl" aria-label="close" onClick={() => setSel(null)}>✕</button><h3 className="slab text-3xl">{nm(sel)}</h3><div className="my-4 flex h-[34vh] items-end justify-center overflow-hidden rounded-2xl bg-white"><Pic k={sel[3]} alt={nm(sel)} fit="pop h-[92%] max-h-52 w-auto object-contain" /></div>
       <div className="flex flex-wrap gap-2">{sel[4].map((o, j) => o[0] && <button key={j} onClick={() => setV(j)} className={'rounded-full border border-[#1b3f8b] px-3 py-1 ' + (v == j ? 'bg-[#1b3f8b] text-white' : '')}>{vn(o[0])} · {money(o[1], t)}</button>)}</div>
       <p className="mt-4 mb-2 font-bold">{t.extra}</p><div className="flex flex-wrap gap-2">{EX.map((e, j) => <button key={j} onClick={() => setEx(ex.includes(j) ? ex.filter(x => x != j) : [...ex, j])} className={'rounded-full border px-3 py-1 text-sm ' + (ex.includes(j) ? 'bg-[#10234a] text-white' : 'border-[#10234a]/40')}>{e[k]} +{money(e[2], t)}</button>)}</div>
