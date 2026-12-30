@@ -133,10 +133,10 @@ const IMG = {
   a0: import.meta.env.BASE_URL + 'images/amerikano.jpg',
   a1: import.meta.env.BASE_URL + 'images/kapuchino.jpg',
   a2: import.meta.env.BASE_URL + 'images/amerikano.jpg', // <-- latte.jpg o'rniga (yoki kapuchino.jpg)
-  a3: import.meta.env.BASE_URL + 'images/flet-uayt.jpg',
+  a3: import.meta.env.BASE_URL + 'images/limonad.jpg',
   b0: import.meta.env.BASE_URL + 'images/ays-amerikano.jpg',
   b1: import.meta.env.BASE_URL + 'images/ays-kapuchino.jpg',
-  b2: import.meta.env.BASE_URL + 'images/ays-latte.jpg',
+  b2: import.meta.env.BASE_URL + 'images/smuzi.jpg',
   b3: import.meta.env.BASE_URL + 'images/ays-raf.jpg',
   c0: import.meta.env.BASE_URL + 'images/raf.jpg',
   c1: import.meta.env.BASE_URL + 'images/bambl.jpg',
