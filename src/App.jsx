@@ -203,7 +203,7 @@ function App() {
             ['fa-brands fa-instagram', 'Instagram', '@jaidscoffee.uz', IG],
           ].map(([ic, a, b, h]) => (
             <a
-              key={a}
+              key={ic}
               href={h}
               target={h == IG ? '_blank' : undefined}
               rel="noreferrer"
